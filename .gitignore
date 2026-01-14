@@ -1,0 +1,50 @@
+# --- General ---
+# Environment variables
+# Use .env.example to store template variables
+.env*
+!.env.example
+
+# IDE and editor configuration
+.vscode/
+.idea/
+*.swp
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+
+# --- Python / Django (in backend/) ---
+# Virtual environment
+backend/venv/
+backend/env/
+
+# Python cache
+backend/__pycache__/
+backend/*/__pycache__/
+backend/*/*/__pycache__/
+*.pyc
+
+# Local database files
+backend/*.sqlite3
+backend/db.sqlite3
+
+# Log files
+backend/*.log
+
+
+# --- Node.js / Vue.js (in admin-frontend/) ---
+# Dependencies
+admin-frontend/node_modules/
+
+# Production build
+admin-frontend/dist/
+
+# Logs
+admin-frontend/npm-debug.log*
+admin-frontend/yarn-debug.log*
+admin-frontend/yarn-error.log*
+
+# Local config
+admin-frontend/.npm/
+admin-frontend/.yarn-integrity
