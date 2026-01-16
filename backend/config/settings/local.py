@@ -4,9 +4,10 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
-# Additional installed apps for local development (e.g., django-debug-toolbar)
+# Additional installed apps for local development
 INSTALLED_APPS += [
     'debug_toolbar',
+    'drf_yasg', # Add drf-yasg for local API docs
 ]
 
 # Debug toolbar middleware
@@ -19,12 +20,8 @@ INTERNAL_IPS = [
     '127.0.0.1',
 ]
 
-# CORS_ALLOWED_ORIGINS for local frontend
-# Make sure to adjust this to your Vue.js admin panel's development URL
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:8080", # Default Vue.js dev server
-    "http://127.0.0.1:8080",
-]
+# Allow all origins for local development for simplicity
+CORS_ALLOW_ALL_ORIGINS = True
 
 # DATABASES settings can be overridden here if needed for local,
 # but base.py already points to DATABASE_URL env var, which is good.

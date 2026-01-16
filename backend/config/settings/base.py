@@ -53,15 +53,29 @@ INSTALLED_APPS = [
     
     # 3rd Party Apps
     'rest_framework',
+    'rest_framework_simplejwt',
     'corsheaders',
-    #'debug_toolbar',
 
     # Local Apps
-    # 'apps.accounts.apps.AccountsConfig', # Example
+    'apps.accounts',
+    'apps.profiles',
+    'common',
 ]
 
+# Tell Django to use our custom User model
+AUTH_USER_MODEL = 'accounts.User'
+
+# Django REST Framework configuration (Secure by default)
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+
 MIDDLEWARE = [
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     # CORS Middleware should be placed as high as possible
@@ -125,7 +139,3 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/topics/static-files/
 
 STATIC_URL = 'static/'
-
-# CORS HEADERS CONFIGURATION
-CORS_ALLOW_ALL_ORIGINS = True # For local development, adjust for production.
-CORS_URLS_REGEX = r"^/api/.*$" # Example: Only allow CORS for /api/ routes. Adjust as needed.
