@@ -19,7 +19,7 @@ env = environ.Env()
 # so we need to go up two directories from BASE_DIR.
 # BASE_DIR is backend/
 # So, project root is BASE_DIR.parent
-environ.Env.read_env(os.path.join(Path(__file__).resolve().parent.parent.parent.parent, '.env'))
+environ.Env.read_env(os.path.join(Path(__file__).resolve().parent.parent.parent, '.env'))
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.

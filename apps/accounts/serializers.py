@@ -3,6 +3,8 @@ from django.contrib.auth import get_user_model
 from django.core.validators import RegexValidator
 from django.utils import timezone
 from datetime import date # for dob validation
+from apps.profiles.models import ParentProfile # Import ParentProfile to access its fields
+
 
 User = get_user_model()
 
@@ -40,24 +42,13 @@ class SignupSerializer(serializers.Serializer):
         write_only=True,
         required=True,
         min_length=8, # Enforce a minimum password length
-        # Add more password validators here if needed, e.g., using Django's built-in validators
     )
     password2 = serializers.CharField(write_only=True, required=True)
 
     # ParentProfile fields
     first_name = serializers.CharField(max_length=255, required=True)
     last_name = serializers.CharField(max_length=255, required=True)
-    dob = serializers.DateField(required=False, allow_null=True) # Matches model blank=True, null=True
-
-    '''
-    gender = serializers.ChoiceField(
-        choices=[('male', 'Man'), ('female', 'Woman')],
-        required=False, # Matches model, or make required if PRD implies
-        allow_blank=True # Allows empty string if not required
-    )
-    # Gender field has been decided to remove
-    '''
-
+    dob = serializers.DateField(required=False, allow_null=True)
     phone = serializers.CharField(max_length=20, required=False, allow_null=True, allow_blank=True)
 
     def validate(self, data):
@@ -65,11 +56,19 @@ class SignupSerializer(serializers.Serializer):
         Custom validation to check if password and password2 match.
         """
         if data['password'] != data['password2']:
-            raise serializers.ValidationError("Passwords do not match.")
+            raise serializers.ValidationError({"password": "Passwords do not match."})
         
-        # You might want to add more validation for DOB, e.g., age checks
-        if data.get('dob'):
-            if data['dob'] > date.today():
-                raise serializers.ValidationError("Date of birth cannot be in the future.")
+        if data.get('dob') and data['dob'] > date.today():
+            raise serializers.ValidationError({"dob": "Date of birth cannot be in the future."})
         
         return data
+
+
+class UserAdminSerializer(serializers.ModelSerializer):
+    """
+    Serializer for displaying user data in the admin panel's user listing.
+    Leverages properties on the User model for derived fields.
+    """
+    class Meta:
+        model = User
+        fields = ('id', 'email', 'full_name', 'role', 'date_joined', 'status')

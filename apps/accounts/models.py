@@ -71,6 +71,28 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return self.email
 
+    @property
+    def full_name(self):
+        if hasattr(self, 'parent_profile') and self.parent_profile:
+            return self.parent_profile.full_name
+        return self.email
+
+    @property
+    def role(self):
+        if self.is_superuser:
+            return "Super Admin"
+        if self.is_staff:
+            return "Admin"
+        if hasattr(self, 'parent_profile') and self.parent_profile:
+            return "Parent"
+        return "User"
+
+    @property
+    def status(self):
+        if self.is_active:
+            return "Active"
+        return "Deactivated"
+
 
 class OTPManager(models.Manager):
     """

@@ -8,43 +8,67 @@
 .vscode/
 .idea/
 *.swp
+*.sublime-project
+*.sublime-workspace
+*.KomodoProject
+*.KomodoEdit
 
 # OS-generated files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+.localized
 
-
-# --- Python / Django (in backend/) ---
-# Virtual environment
-backend/venv/
-backend/env/
-
-# Python cache
-backend/__pycache__/
-backend/*/__pycache__/
-backend/*/*/__pycache__/
+# Python bytecode
+__pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Local database files
-backend/*.sqlite3
-backend/db.sqlite3
+# CPython and pyenv ignores
+*.so
+*.egg
+.Python
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.hypothesis/
+.pytest_cache/
+htmlcov/
+build/
+develop-eggs/
+dist/
+*.egg-info/
+.installed.cfg
+*.bak
+*.orig
+*.rej
+*~
+*.log
+*.sqlite3
+db.sqlite3
 
-# Log files
-backend/*.log
+# Django-specific ignores
+media/  # User uploaded media, often managed outside VCS
+static/ # Collected static files, usually built and deployed, not source controlled
 
+# MyPy
+.mypy_cache/
 
-# --- Node.js / Vue.js (in admin-frontend/) ---
-# Dependencies
-admin-frontend/node_modules/
+# Jupyter Notebook related
+.ipynb_checkpoints
 
-# Production build
-admin-frontend/dist/
+# Docker-related, if any local temporary files
+*.pem
+*.key
+!docker-compose.yml # Keep docker-compose.yml if it's in this repo, but ignore other Docker artifacts
 
-# Logs
-admin-frontend/npm-debug.log*
-admin-frontend/yarn-debug.log*
-admin-frontend/yarn-error.log*
-
-# Local config
-admin-frontend/.npm/
-admin-frontend/.yarn-integrity
+# For Django tests that generate files
+failures.xml
+.tmp/

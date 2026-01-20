@@ -46,7 +46,8 @@ urlpatterns = [
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
     
     # API endpoints with versioning
-    path('api/v1/auth/', include('apps.accounts.urls')),
+    path('api/v1/auth/', include('apps.accounts.urls')), 
+    path('api/v1/admin/', include('apps.accounts.admin_urls')), # Include admin-specific accounts URLs
 ]
 
 if settings.DEBUG:
