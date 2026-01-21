@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+
+# Python / Django
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+venv
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+db.sqlite3
+media/
+static/
+
+# Environment Variables (Secrets)
+# Exclude .env from the build context to prevent secrets from being baked into the image.
+# docker-compose will inject these at runtime.
+.env
+.env.*
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Testing / Linting / Coverage
+.tox
+.coverage
+.cache
+htmlcov
+.pytest_cache
+.mypy_cache
+
+# IDEs
+.idea
+.vscode
+*.swp
+*.swo

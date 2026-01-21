@@ -18,13 +18,14 @@ SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'
 
 # Email settings for production (if different from local)
-# Example:
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = env('DJANGO_EMAIL_HOST')
-# EMAIL_PORT = env('DJANGO_EMAIL_PORT', default=587)
-# EMAIL_USE_TLS = env.bool('DJANGO_EMAIL_USE_TLS', default=True)
-# EMAIL_HOST_USER = env('DJANGO_EMAIL_HOST_USER')
-# EMAIL_HOST_PASSWORD = env('DJANGO_EMAIL_HOST_PASSWORD')
+# Use SMTP backend for real email sending (e.g., via SendGrid)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = env('DJANGO_EMAIL_HOST', default='smtp.sendgrid.net')
+EMAIL_PORT = env.int('DJANGO_EMAIL_PORT', default=587)
+EMAIL_USE_TLS = env.bool('DJANGO_EMAIL_USE_TLS', default=True)
+EMAIL_HOST_USER = env('DJANGO_EMAIL_HOST_USER', default='apikey') # SendGrid username is usually 'apikey'
+EMAIL_HOST_PASSWORD = env('DJANGO_EMAIL_HOST_PASSWORD', default='')
+DEFAULT_FROM_EMAIL = env('DJANGO_DEFAULT_FROM_EMAIL', default='noreply@blume.io')
 
 # CORS_ALLOWED_ORIGINS for production
 # This should be a list of your frontend production domains

@@ -1,16 +1,36 @@
+version: '3.8'
+
 services:
   postgres:
     image: postgres:15-alpine
     container_name: blume_postgres
     environment:
-      POSTGRES_DB: blume_dev
-      POSTGRES_USER: blume_user
-      POSTGRES_PASSWORD: blume_password
+      POSTGRES_DB: ${POSTGRES_DB:-blume_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-blume_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-blume_password}
     ports:
       - "5432:5432"
     volumes:
       - blume_postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
-  
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blume_backend
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgres://${POSTGRES_USER:-blume_user}:${POSTGRES_PASSWORD:-blume_password}@postgres:5432/${POSTGRES_DB:-blume_dev}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
+    env_file:
+      - .env # .env is in the same directory as docker-compose.yml
+    depends_on:
+      - postgres
+
 volumes:
   blume_postgres_data:

@@ -27,3 +27,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 # but base.py already points to DATABASE_URL env var, which is good.
 # For local, your .env will define the DATABASE_URL.
 # Example: DATABASE_URL=postgres://user:password@localhost:5432/blume_dev
+
+# Email Backend for Local Development
+# Prints emails to the console instead of sending them
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

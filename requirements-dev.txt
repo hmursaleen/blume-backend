@@ -1,0 +1,8 @@
+# Inherit from base requirements
+-r requirements.txt
+
+# Development Tools
+django-debug-toolbar
+drf-yasg
+black
+ruff

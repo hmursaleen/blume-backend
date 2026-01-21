@@ -1,0 +1,21 @@
+# Core Django Dependencies
+Django>=5.0,<6.0
+djangorestframework
+django-cors-headers
+django-environ
+
+# Database
+psycopg2-binary
+
+# Authentication
+djangorestframework-simplejwt
+
+# API Documentation
+drf-yasg
+
+# Utilities
+django-debug-toolbar
+Pillow
+
+# Production Server (Standard for Docker/Production)
+gunicorn

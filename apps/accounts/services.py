@@ -5,17 +5,31 @@ from apps.profiles.models import ParentProfile
 
 User = get_user_model()
 
+from django.core.mail import send_mail
+from django.conf import settings
+
 def send_signup_otp(email: str) -> None:
     """
-    Generates and "sends" an OTP for a given email for sign-up verification.
-    In a real app, this would trigger an email or SMS.
+    Generates and sends an OTP for a given email for sign-up verification.
     """
     # The serializer has already validated that a user with this email does not exist.
     otp_obj = OTP.objects.generate_otp(email=email, purpose='signup')
     
-    # --- REAL SENDING LOGIC WOULD GO HERE ---
-    # e.g., send_email(email, f"Your verification code is {otp_obj.code}")
-    print(f"--- OTP for {email}: {otp_obj.code} ---") # For development purposes
+    subject = 'Your Blume Verification Code'
+    message = f'Your verification code is: {otp_obj.code}\n\nThis code will expire in 10 minutes.'
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@blume.io')
+    
+    send_mail(
+        subject,
+        message,
+        from_email,
+        [email],
+        fail_silently=False,
+    )
+    
+    # Still print to console in debug mode for convenience, though ConsoleBackend handles this too.
+    if settings.DEBUG:
+        print(f"--- OTP for {email}: {otp_obj.code} ---")
 
 
 
